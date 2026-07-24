@@ -1,0 +1,29 @@
+.error-message {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-full);
+  background: rgba(196, 69, 105, 0.08);
+  border: 1px solid rgba(196, 69, 105, 0.3);
+  color: var(--color-error);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 16px rgba(196, 69, 105, 0.12);
+}
+
+.error-message__icon {
+  font-size: 1.1rem;
+}
+
+.error-message__text {
+  letter-spacing: 0.2px;
+}
+
+@media (max-width: 480px) {
+  .error-message {
+    font-size: 0.85rem;
+    padding: 0.5rem 0.9rem;
+  }
+}

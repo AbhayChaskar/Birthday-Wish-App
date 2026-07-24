@@ -1,0 +1,24 @@
+.cake {
+  position: relative;
+  display: inline-block;
+  filter: drop-shadow(0 20px 40px rgba(183, 110, 121, 0.4));
+}
+
+.cake__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.cake--cut {
+  animation: cake-settle 0.5s ease-out;
+}
+
+@keyframes cake-settle {
+  0%   { transform: rotate(0deg) scale(1); }
+  20%  { transform: rotate(-2.5deg) scale(1.02); }
+  50%  { transform: rotate(1.5deg) scale(0.99); }
+  75%  { transform: rotate(-0.8deg) scale(1.005); }
+  100% { transform: rotate(0deg) scale(1); }
+}

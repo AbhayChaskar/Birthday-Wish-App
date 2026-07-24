@@ -1,0 +1,16 @@
+.floating-hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 40;
+}
+
+.floating-hearts__heart {
+  position: absolute;
+  bottom: -10vh;
+  color: var(--color-rose-gold);
+  text-shadow: 0 0 12px rgba(249, 213, 229, 0.7);
+  filter: drop-shadow(0 4px 8px rgba(183, 110, 121, 0.3));
+  user-select: none;
+}

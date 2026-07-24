@@ -1,0 +1,46 @@
+.animated-text {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--color-rose-gold);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  letter-spacing: 0.5px;
+}
+
+.animated-text__content {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.animated-text__cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1.2em;
+  margin-left: 4px;
+  background: var(--color-rose-gold);
+  border-radius: 2px;
+  animation: text-blink 0.9s steps(1, end) infinite;
+}
+
+@keyframes text-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.animated-text--floating {
+  animation: text-float 3.5s ease-in-out infinite;
+}
+
+@keyframes text-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}

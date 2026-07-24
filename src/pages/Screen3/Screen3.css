@@ -1,0 +1,364 @@
+.screen3 {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem 8rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Balloon background image */
+.screen3__bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/background-balloons.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+  animation: bg-zoom 22s ease-in-out infinite alternate;
+}
+
+.screen3__bg-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at center, rgba(255, 248, 243, 0.35) 0%, rgba(255, 248, 243, 0.55) 70%),
+    linear-gradient(180deg, rgba(252, 231, 243, 0.2) 0%, rgba(238, 214, 247, 0.25) 100%);
+  z-index: 1;
+}
+
+@keyframes bg-zoom {
+  0%   { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.08) translate(-1%, -1%); }
+}
+
+.screen3__bow { position: absolute; z-index: 3; pointer-events: none; }
+.screen3__bow--top-left   { top: 1.5rem; left: 1.5rem; }
+.screen3__bow--bottom-right { bottom: 9rem; right: 1.5rem; }
+
+.screen3__center {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.screen3__label {
+  font-family: var(--font-romantic);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  color: var(--color-rose-gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.9;
+  margin: 0;
+}
+
+.screen3__date {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.5rem, 14vw, 9rem);
+  line-height: 1;
+  letter-spacing: -2px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 0.1em;
+  margin: 0;
+  background: linear-gradient(135deg, #B76E79 0%, #D65A8A 25%, #8B5A66 50%, #B76E79 75%, #C97FA0 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 6px 20px rgba(255, 255, 255, 0.5));
+  animation: date-gradient 6s ease-in-out infinite, date-glow 4s ease-in-out infinite alternate;
+}
+
+.screen3__date-segment { display: inline-block; position: relative; }
+.screen3__date-divider  { display: inline-block; opacity: 0.7; font-weight: 400; margin: 0 0.05em; }
+
+@keyframes date-gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50%       { background-position: 100% 50%; }
+}
+@keyframes date-glow {
+  0%   { filter: drop-shadow(0 6px 20px rgba(255, 255, 255, 0.5)); }
+  100% { filter: drop-shadow(0 8px 40px rgba(249, 213, 229, 0.9)); }
+}
+
+.screen3__subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.15rem, 3vw, 1.75rem);
+  color: var(--color-deep-rose);
+  letter-spacing: 0.5px;
+  margin: 0;
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 0.6);
+}
+
+/* ── Cake Overlay ─────────────────────────────────────────── */
+.screen3__cake-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  z-index: 60;
+  background:
+    radial-gradient(circle at center, rgba(255, 248, 243, 0.55), rgba(249, 213, 229, 0.35));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  pointer-events: none;
+  padding-bottom: 6rem;
+}
+
+.screen3__cake-hint {
+  font-family: var(--font-romantic);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--color-deep-rose);
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 8px rgba(255, 255, 255, 0.7);
+}
+
+/* ── Balloons ─────────────────────────────────────────────── */
+.balloons {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  overflow: hidden;
+}
+
+.balloon {
+  position: absolute;
+}
+
+/* ── Party Poppers ───────────────────────────────────────── */
+.party-poppers {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 46;
+  overflow: hidden;
+}
+
+.party-popper {
+  position: absolute;
+  bottom: 15%;
+}
+
+.party-popper--left  { left: 2%; }
+.party-popper--right { right: 2%; }
+
+/* ── Letter Screen ───────────────────────────────────────── */
+.letter-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: rgba(255, 240, 248, 0.18);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  /* custom scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(183, 110, 121, 0.35) transparent;
+}
+
+.letter-screen::-webkit-scrollbar { width: 5px; }
+.letter-screen::-webkit-scrollbar-track { background: transparent; }
+.letter-screen::-webkit-scrollbar-thumb { background: rgba(183, 110, 121, 0.35); border-radius: 99px; }
+
+/* inner wrapper: min-height keeps card vertically centered on short viewports,
+   but allows natural scroll on tall content */
+.letter-screen__inner {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+}
+
+.letter-card {
+  position: relative;
+  background: linear-gradient(155deg, #ffffff 0%, #fff8fd 60%, #fef0f8 100%);
+  border-radius: 24px;
+  max-width: 620px;
+  width: 100%;
+  box-shadow:
+    0 4px 0 #e8b8d0,
+    0 20px 60px rgba(183, 110, 121, 0.25),
+    0 2px 0 #f8d0e4,
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border: 1.5px solid rgba(212, 165, 181, 0.4);
+  overflow: hidden;
+}
+
+/* Top decorative stripe */
+.letter-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #f9c8da, #c97fa0, #b388ff, #7ec8e3, #ffd700, #f9c8da);
+  background-size: 300% 100%;
+  animation: rainbow-stripe 4s linear infinite;
+}
+
+@keyframes rainbow-stripe {
+  0%   { background-position: 0% 0%; }
+  100% { background-position: 300% 0%; }
+}
+
+/* Subtle lined paper effect */
+.letter-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 27px,
+    rgba(212, 165, 181, 0.12) 27px,
+    rgba(212, 165, 181, 0.12) 28px
+  );
+  pointer-events: none;
+  border-radius: 24px;
+}
+
+.letter-card__header {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: 1.4rem 2rem 0.6rem;
+  font-size: 1.6rem;
+  position: relative;
+  z-index: 1;
+}
+
+.letter-card__body {
+  padding: 0.5rem 2.2rem 2rem;
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-body);
+  font-size: clamp(0.88rem, 2vw, 1rem);
+  line-height: 1.8;
+  color: #4a2e3a;
+}
+
+.letter-card__body p {
+  margin: 0 0 1rem 0;
+}
+
+.letter-card__body strong {
+  color: #c0436a;
+}
+
+.letter-card__body em {
+  color: #8b4a5a;
+  font-style: italic;
+}
+
+.letter-card__dear {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 3vw, 1.35rem);
+  color: #b04060;
+  margin-bottom: 1.2rem !important;
+}
+
+.letter-card__closing {
+  font-family: var(--font-romantic);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #c0436a;
+  margin-top: 1rem !important;
+}
+
+.letter-card__signature {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.8rem;
+  margin-top: 1.4rem;
+}
+
+.letter-card__sig-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.7rem;
+}
+
+.letter-card__sig-name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #b04060;
+}
+
+.letter-card__partner-reveal {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: #b04060;
+  text-align: center;
+  width: 100%;
+  padding: 0.6rem 0;
+  background: linear-gradient(135deg, #fde8f4, #f8d0e8);
+  border-radius: 12px;
+  border: 1px solid rgba(192, 67, 106, 0.2);
+  margin: 0 !important;
+}
+
+/* Aeyy button */
+.letter-aeyy-btn {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: white;
+  background: linear-gradient(135deg, #d65a8a, #b04060);
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 0.65rem 2rem;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(183, 110, 121, 0.4);
+  letter-spacing: 0.5px;
+  transition: box-shadow 0.2s;
+}
+
+.letter-aeyy-btn:hover {
+  box-shadow: 0 6px 24px rgba(183, 110, 121, 0.6);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .screen3__bow--top-left   { top: 1rem; left: 1rem; }
+  .screen3__bow--bottom-right { bottom: 7rem; right: 1rem; }
+  .letter-card__body { padding: 0.5rem 1.4rem 1.6rem; }
+}
+
+@media (max-width: 480px) {
+  .screen3 { padding: 1.5rem 1rem 7rem; }
+  .screen3__bow--top-left { display: none; }
+  .screen3__date { letter-spacing: -1px; }
+  .letter-screen { padding: 1rem; }
+  .letter-card__body { padding: 0.5rem 1.1rem 1.4rem; font-size: 0.85rem; }
+}

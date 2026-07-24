@@ -1,0 +1,73 @@
+.floating-button {
+  position: fixed;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1.1rem 2.5rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--color-deep-rose);
+  background: var(--gradient-button);
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    var(--shadow-strong),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 0 40px rgba(249, 213, 229, 0.5);
+  cursor: pointer;
+  z-index: 100;
+  overflow: visible;
+  isolation: isolate;
+  letter-spacing: 0.5px;
+  animation: fb-float 3s ease-in-out infinite;
+}
+
+.floating-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.floating-button__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.floating-button__pulse {
+  position: absolute;
+  inset: -8px;
+  border-radius: var(--radius-full);
+  background: var(--gradient-button);
+  filter: blur(20px);
+  opacity: 0.55;
+  z-index: -1;
+  animation: fb-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes fb-float {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-6px);
+  }
+}
+
+@keyframes fb-pulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.08);
+  }
+}
+
+@media (max-width: 480px) {
+  .floating-button {
+    padding: 0.95rem 1.9rem;
+    font-size: 1.05rem;
+    bottom: 1.75rem;
+  }
+}

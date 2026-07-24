@@ -1,0 +1,133 @@
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  transition: opacity var(--transition-base);
+  color: var(--color-deep-rose);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.btn__inner {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+}
+
+.btn__shine {
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.5),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+  z-index: 1;
+}
+
+.btn:hover:not(:disabled) .btn__shine {
+  left: 130%;
+}
+
+/* ---------- Sizes ---------- */
+.btn--sm {
+  padding: 0.65rem 1.6rem;
+  font-size: 0.95rem;
+}
+
+.btn--md {
+  padding: 0.95rem 2.5rem;
+  font-size: 1.15rem;
+}
+
+.btn--lg {
+  padding: 1.35rem 3.5rem;
+  font-size: 1.5rem;
+}
+
+/* ---------- Variants ---------- */
+.btn--primary {
+  background: var(--gradient-button);
+  box-shadow:
+    var(--shadow-medium),
+    var(--shadow-inset);
+  color: var(--color-deep-rose);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--gradient-button-hover);
+  box-shadow:
+    var(--shadow-strong),
+    var(--shadow-inset),
+    var(--shadow-glow);
+}
+
+.btn--soft {
+  background: var(--color-warm-white);
+  color: var(--color-rose-gold);
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--color-blush-pink);
+}
+
+.btn--soft:hover:not(:disabled) {
+  background: var(--color-cream);
+  box-shadow: var(--shadow-medium);
+}
+
+.btn--glass {
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-medium);
+  color: var(--color-deep-rose);
+}
+
+.btn--glass:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: var(--shadow-strong);
+}
+
+/* ---------- Floating Animation ---------- */
+.btn--floating {
+  animation: btn-float 3.5s ease-in-out infinite;
+}
+
+@keyframes btn-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .btn--lg {
+    padding: 1.1rem 2.5rem;
+    font-size: 1.25rem;
+  }
+  .btn--md {
+    padding: 0.85rem 2rem;
+    font-size: 1.05rem;
+  }
+}

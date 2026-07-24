@@ -1,0 +1,113 @@
+.polaroid {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  transform-origin: center;
+  cursor: pointer;
+  filter: drop-shadow(0 20px 35px rgba(199, 142, 168, 0.35));
+  transition: filter var(--transition-base);
+}
+
+.polaroid:hover {
+  filter: drop-shadow(0 30px 45px rgba(199, 142, 168, 0.45));
+}
+
+.polaroid__frame {
+  background: #fffdfa;
+  padding: 18px 18px 60px;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.04),
+    0 1px 0 rgba(255, 255, 255, 0.8);
+  max-width: 360px;
+}
+
+.polaroid__photo {
+  position: relative;
+  width: 300px;
+  height: 320px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fce7f3, #eed6f7);
+  border-radius: 2px;
+}
+
+.polaroid__photo--fallback::after {
+  content: '🎀';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+}
+
+.polaroid__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.02) saturate(1.05);
+}
+
+.polaroid__caption {
+  margin-top: 20px;
+  font-family: 'Caveat', var(--font-romantic);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.3rem;
+  text-align: center;
+  color: var(--color-deep-rose);
+  letter-spacing: 0.5px;
+}
+
+/* Decorative washi tape */
+.polaroid__tape {
+  position: absolute;
+  top: -10px;
+  width: 70px;
+  height: 22px;
+  background: linear-gradient(
+    135deg,
+    rgba(249, 213, 229, 0.7),
+    rgba(238, 214, 247, 0.7)
+  );
+  box-shadow: 0 2px 6px rgba(199, 142, 168, 0.2);
+}
+
+.polaroid__tape--left {
+  left: 20px;
+  transform: rotate(-12deg);
+}
+
+.polaroid__tape--right {
+  right: 20px;
+  transform: rotate(8deg);
+}
+
+@media (max-width: 768px) {
+  .polaroid__frame {
+    padding: 14px 14px 48px;
+    max-width: 280px;
+  }
+
+  .polaroid__photo {
+    width: 240px;
+    height: 250px;
+  }
+
+  .polaroid__caption {
+    font-size: 1.15rem;
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .polaroid__frame {
+    padding: 12px 12px 40px;
+  }
+
+  .polaroid__photo {
+    width: 220px;
+    height: 230px;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "birthday-wish-app",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A romantic, elegant birthday wish web application built with React + Vite",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "framer-motion": "^11.0.8",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.1",
+    "vite": "^5.1.4"
+  }
+}

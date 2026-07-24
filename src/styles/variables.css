@@ -1,0 +1,65 @@
+/* ============================================================
+   Design Tokens — Luxury Romantic Palette
+   Single source of truth for colors, gradients, shadows, fonts
+   ============================================================ */
+
+:root {
+  /* ---------- Core Romantic Palette ---------- */
+  --color-dusty-rose: #C9A0A6;
+  --color-blush-pink: #F9D5E5;
+  --color-mauve-pink: #D4A5B5;
+  --color-soft-lavender: #EED6F7;
+  --color-lavender-pink: #E0BBE4;
+  --color-rose-gold: #B76E79;
+  --color-warm-white: #FFF8F3;
+  --color-cream: #FDF6F0;
+  --color-deep-rose: #8B5A66;
+  --color-error: #C44569;
+
+  /* ---------- Gradients ---------- */
+  --gradient-background: linear-gradient(135deg, #FCE7F3 0%, #F9D5E5 50%, #EED6F7 100%);
+  --gradient-accent: linear-gradient(135deg, #F6D6E6 0%, #D8B4FE 100%);
+  --gradient-button: linear-gradient(135deg, #F9D5E5 0%, #E0BBE4 50%, #D8B4FE 100%);
+  --gradient-button-hover: linear-gradient(135deg, #F6C6DE 0%, #D5A5DC 50%, #C99CF7 100%);
+  --gradient-text: linear-gradient(135deg, #B76E79 0%, #8B5A66 50%, #7A4955 100%);
+  --gradient-glow: radial-gradient(circle, rgba(249, 213, 229, 0.6) 0%, rgba(238, 214, 247, 0.3) 50%, transparent 100%);
+  --gradient-cream: linear-gradient(135deg, #FDF6F0 0%, #FCE7F3 100%);
+
+  /* ---------- Shadows ---------- */
+  --shadow-soft: 0 4px 20px rgba(199, 142, 168, 0.15);
+  --shadow-medium: 0 8px 32px rgba(199, 142, 168, 0.25);
+  --shadow-strong: 0 16px 48px rgba(199, 142, 168, 0.35);
+  --shadow-glow: 0 0 40px rgba(249, 213, 229, 0.6);
+  --shadow-rose-gold: 0 8px 24px rgba(183, 110, 121, 0.3);
+  --shadow-inset: inset 0 2px 4px rgba(255, 255, 255, 0.4);
+
+  /* ---------- Typography ---------- */
+  --font-display: 'Playfair Display', 'Cormorant Garamond', serif;
+  --font-romantic: 'Cormorant Garamond', 'Playfair Display', serif;
+  --font-body: 'Poppins', system-ui, -apple-system, sans-serif;
+
+  /* ---------- Spacing ---------- */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+
+  /* ---------- Radii ---------- */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --radius-full: 9999px;
+
+  /* ---------- Transitions ---------- */
+  --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 800ms cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-romantic: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ---------- Glassmorphism ---------- */
+  --glass-bg: rgba(255, 255, 255, 0.25);
+  --glass-bg-strong: rgba(255, 255, 255, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-blur: blur(20px);
+}
